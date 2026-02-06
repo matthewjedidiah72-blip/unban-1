@@ -1,0 +1,639 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>JEDIXSOLOS</title>  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>  
+  <style>  
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700&display=swap');  :root {  
+  --primary-color: #00ff88;  
+  --secondary-color: #121212;  
+  --accent-color: #00b4ff;  
+  --text-color: #e0e0e0;  
+  --dark-bg: #0a0a0a;  
+  --light-bg: #1a1a1a;  
+  --border-glow: 0 0 10px var(--primary-color);  
+  --text-glow: 0 0 8px var(--primary-color);  
+}  
+
+* {  
+  margin: 0;  
+  padding: 0;  
+  box-sizing: border-box;  
+}  
+
+body {  
+  font-family: 'JetBrains Mono', monospace;  
+  background-color: var(--dark-bg);  
+  color: var(--text-color);  
+  min-height: 100vh;  
+  display: flex;  
+  justify-content: center;  
+  align-items: center;  
+  padding: 20px;  
+  overflow: hidden;  
+  position: relative;  
+}  
+
+/* Cyber grid background */  
+.cyber-grid {  
+  position: fixed;  
+  top: 0;  
+  left: 0;  
+  width: 100%;  
+  height: 100%;  
+  background:   
+    linear-gradient(rgba(18, 18, 18, 0.9) 2px, transparent 2px),  
+    linear-gradient(90deg, rgba(18, 18, 18, 0.9) 2px, transparent 2px);  
+  background-size: 40px 40px;  
+  z-index: 0;  
+  opacity: 0.3;  
+}  
+
+.container {  
+  position: relative;  
+  z-index: 1;  
+  width: 100%;  
+  max-width: 500px;  
+  background: rgba(10, 10, 10, 0.85);  
+  border-radius: 12px;  
+  padding: 30px;  
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);  
+  border: 1px solid rgba(0, 255, 136, 0.3);  
+  backdrop-filter: blur(5px);  
+  text-align: center;  
+  overflow: hidden;  
+}  
+
+/* Neon border effect */  
+.container::before {  
+  content: '';  
+  position: absolute;  
+  top: 0;  
+  left: 0;  
+  right: 0;  
+  height: 3px;  
+  background: linear-gradient(90deg,   
+    transparent,   
+    var(--primary-color),   
+    var(--accent-color),   
+    transparent);  
+  animation: borderGlow 3s linear infinite;  
+}  
+
+@keyframes borderGlow {  
+  0% { transform: translateX(-100%); }  
+  100% { transform: translateX(100%); }  
+}  
+
+.header {  
+  margin-bottom: 30px;  
+  position: relative;  
+}  
+
+.logo-container {  
+  position: relative;  
+  width: 120px;  
+  height: 120px;  
+  margin: 0 auto 20px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+}  
+
+.logo {  
+  width: 100px;  
+  height: 100px;  
+  border-radius: 50%;  
+  object-fit: cover;  
+  border: 2px solid var(--primary-color);  
+  box-shadow: var(--border-glow);  
+  position: relative;  
+  z-index: 2;  
+}  
+
+.logo-ring {  
+  position: absolute;  
+  width: 120px;  
+  height: 120px;  
+  border-radius: 50%;  
+  border: 3px dashed var(--accent-color);  
+  animation: spin 20s linear infinite;  
+  opacity: 0.7;  
+}  
+
+@keyframes spin {  
+  100% { transform: rotate(360deg); }  
+}  
+
+.title {  
+  font-family: 'Orbitron', sans-serif;  
+  font-size: 26px;  
+  font-weight: 700;  
+  margin-bottom: 8px;  
+  color: var(--primary-color);  
+  text-shadow: var(--text-glow);  
+  letter-spacing: 1px;  
+}  
+
+.subtitle {  
+  font-size: 14px;  
+  color: var(--accent-color);  
+  margin-bottom: 20px;  
+  font-weight: 500;  
+  letter-spacing: 1px;  
+}  
+
+.input-group {  
+  margin-bottom: 25px;  
+  text-align: left;  
+  position: relative;  
+}  
+
+.input-label {  
+  display: block;  
+  margin-bottom: 10px;  
+  font-weight: 600;  
+  font-size: 14px;  
+  color: var(--primary-color);  
+  text-transform: uppercase;  
+  letter-spacing: 1px;  
+}  
+
+.input-field {  
+  width: 100%;  
+  padding: 14px 15px;  
+  border: 1px solid rgba(0, 255, 136, 0.3);  
+  border-radius: 8px;  
+  background: rgba(20, 20, 20, 0.7);  
+  color: var(--text-color);  
+  font-size: 15px;  
+  font-weight: 600;  
+  font-family: 'JetBrains Mono', monospace;  
+  transition: all 0.3s ease;  
+}  
+
+.input-field::placeholder {  
+  color: rgba(224, 224, 224, 0.5);  
+  font-style: italic;  
+}  
+
+.input-field:focus {  
+  outline: none;  
+  border-color: var(--primary-color);  
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);  
+  background: rgba(30, 30, 30, 0.7);  
+}  
+
+.generate-btn {  
+  width: 100%;  
+  padding: 16px;  
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));  
+  border: none;  
+  border-radius: 8px;  
+  color: var(--secondary-color);  
+  font-size: 16px;  
+  font-weight: 700;  
+  font-family: 'Orbitron', sans-serif;  
+  cursor: pointer;  
+  transition: all 0.3s ease;  
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);  
+  letter-spacing: 1px;  
+  text-transform: uppercase;  
+  position: relative;  
+  overflow: hidden;  
+}  
+
+.generate-btn::before {  
+  content: '';  
+  position: absolute;  
+  top: -50%;  
+  left: -50%;  
+  width: 200%;  
+  height: 200%;  
+  background: linear-gradient(  
+    to bottom right,  
+    transparent,  
+    transparent,  
+    transparent,  
+    rgba(255, 255, 255, 0.1),  
+    transparent,  
+    transparent,  
+    transparent  
+  );  
+  transform: rotate(30deg);  
+  transition: all 0.5s ease;  
+}  
+
+.generate-btn:hover {  
+  transform: translateY(-3px);  
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);  
+}  
+
+.generate-btn:hover::before {  
+  left: 100%;  
+}  
+
+.code-display {  
+  background: rgba(20, 20, 20, 0.7);  
+  padding: 20px;  
+  border-radius: 8px;  
+  text-align: center;  
+  font-size: 15px;  
+  font-weight: 500;  
+  margin: 25px 0;  
+  min-height: 100px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  border: 1px dashed rgba(0, 255, 136, 0.3);  
+  color: var(--text-color);  
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);  
+  white-space: pre-wrap;  
+  font-family: 'JetBrains Mono', monospace;  
+  line-height: 1.6;  
+  position: relative;  
+}  
+
+.code-display::before {  
+  content: '';  
+  position: absolute;  
+  top: 0;  
+  left: 0;  
+  right: 0;  
+  height: 2px;  
+  background: linear-gradient(90deg,   
+    transparent,   
+    var(--primary-color),   
+    var(--accent-color),   
+    transparent);  
+}  
+
+.copy-btn {  
+  width: 100%;  
+  padding: 15px;  
+  background: transparent;  
+  border: 1px solid var(--accent-color);  
+  border-radius: 8px;  
+  font-size: 15px;  
+  font-weight: 600;  
+  cursor: pointer;  
+  color: var(--accent-color);  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  gap: 10px;  
+  transition: all 0.3s ease;  
+  font-family: 'Orbitron', sans-serif;  
+  letter-spacing: 1px;  
+  text-transform: uppercase;  
+  position: relative;  
+  overflow: hidden;  
+}  
+
+.copy-btn::before {  
+  content: '';  
+  position: absolute;  
+  top: 0;  
+  left: -100%;  
+  width: 100%;  
+  height: 100%;  
+  background: linear-gradient(  
+    90deg,  
+    transparent,  
+    rgba(0, 180, 255, 0.2),  
+    transparent  
+  );  
+  transition: all 0.5s ease;  
+}  
+
+.copy-btn:hover {  
+  background: rgba(0, 180, 255, 0.1);  
+  box-shadow: 0 0 15px rgba(0, 180, 255, 0.2);  
+}  
+
+.copy-btn:hover::before {  
+  left: 100%;  
+}  
+
+.error-message {  
+  color: #ff4d4d;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  gap: 10px;  
+  font-size: 14px;  
+  font-weight: 600;  
+  text-shadow: 0 0 8px rgba(255, 77, 77, 0.5);  
+}  
+
+.success-message {  
+  color: var(--primary-color);  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  gap: 10px;  
+  font-size: 16px;  
+  font-weight: 700;  
+  text-shadow: var(--text-glow);  
+}  
+
+.loading {  
+  text-align: center;  
+  margin: 20px 0;  
+  color: var(--primary-color);  
+  font-size: 24px;  
+  display: none;  
+  animation: spin 1s linear infinite;  
+  text-shadow: var(--text-glow);  
+}  
+
+.social {  
+  margin-top: 30px;  
+  display: flex;  
+  justify-content: center;  
+  gap: 15px;  
+  flex-wrap: wrap;  
+}  
+
+.social a {  
+  color: var(--text-color);  
+  text-decoration: none;  
+  font-weight: 600;  
+  border: 1px solid var(--accent-color);  
+  padding: 10px 20px;  
+  border-radius: 6px;  
+  transition: all 0.3s ease;  
+  white-space: nowrap;  
+  font-size: 14px;  
+  display: flex;  
+  align-items: center;  
+  gap: 8px;  
+  background: rgba(0, 180, 255, 0.1);  
+  position: relative;  
+  overflow: hidden;  
+}  
+
+.social a::before {  
+  content: '';  
+  position: absolute;  
+  top: 0;  
+  left: -100%;  
+  width: 100%;  
+  height: 100%;  
+  background: linear-gradient(  
+    90deg,  
+    transparent,  
+    rgba(0, 180, 255, 0.3),  
+    transparent  
+  );  
+  transition: all 0.5s ease;  
+}  
+
+.social a:hover {  
+  background: rgba(0, 180, 255, 0.2);  
+  box-shadow: 0 0 15px rgba(0, 180, 255, 0.3);  
+  color: white;  
+}  
+
+.social a:hover::before {  
+  left: 100%;  
+}  
+
+.social a i {  
+  font-size: 18px;  
+}  
+
+.footer {  
+  margin-top: 30px;  
+  font-size: 12px;  
+  color: rgba(224, 224, 224, 0.5);  
+  user-select: none;  
+  letter-spacing: 1px;  
+}  
+
+/* Binary rain animation */  
+.binary-rain {  
+  position: absolute;  
+  top: 0;  
+  left: 0;  
+  width: 100%;  
+  height: 100%;  
+  z-index: 0;  
+  opacity: 0.1;  
+  pointer-events: none;  
+}  
+
+.binary-digit {  
+  position: absolute;  
+  color: var(--primary-color);  
+  font-family: 'JetBrains Mono', monospace;  
+  font-size: 14px;  
+  animation: fall linear infinite;  
+}  
+
+@keyframes fall {  
+  to { transform: translateY(100vh); }  
+}  
+
+/* Responsive */  
+@media (max-width: 600px) {  
+  .container {  
+    padding: 20px;  
+    max-width: 95%;  
+  }  
+
+  .logo-container {  
+    width: 100px;  
+    height: 100px;  
+  }  
+
+  .logo {  
+    width: 80px;  
+    height: 80px;  
+  }  
+
+  .logo-ring {  
+    width: 100px;  
+    height: 100px;  
+  }  
+
+  .title {  
+    font-size: 22px;  
+  }  
+
+  .code-display {  
+    font-size: 14px;  
+    min-height: 120px;  
+    padding: 15px;  
+  }  
+
+  .generate-btn, .copy-btn {  
+    padding: 14px;  
+    font-size: 14px;  
+  }  
+}
+
+  </style>  
+</head>  <body>  
+  <div class="cyber-grid"></div>  
+  <div class="binary-rain" id="binaryRain"></div>    <div class="container">  
+    <div class="header">  
+      <div class="logo-container">  
+        <div class="logo-ring"></div>  
+        <img src="https://i.ibb.co/Lqv1w8t/PROFESSOR-HACKER.jpg" alt="PROFESSOR-HACKER Logo" class="logo">  
+      </div>  
+      <h1 class="title">WHATSAPP UNBAN TOOL</h1>  
+      <p class="subtitle">BY JEDIXSOLOS</p>  
+    </div>  <div class="input-group">  
+  <label class="input-label" for="mobileNumber">ENTER BANNED NUMBER</label>  
+  <input  
+    type="text"  
+    id="mobileNumber"  
+    class="input-field"  
+    placeholder="+[country code][number]"  
+    pattern="^\+?[1-9]\d{9,14}$"  
+    title="Enter a valid phone number starting with + and country code"  
+    autocomplete="off"  
+  />  
+</div>  
+
+<button class="generate-btn" id="submit">  
+  <i class="fas fa-terminal"></i> GENERATE UNBAN REQUEST  
+</button>  
+
+<div class="loading" id="loading">  
+  <i class="fas fa-spinner"></i> PROCESSING...  
+</div>  
+
+<div class="code-display" id="codeDisplay">  
+  [UNBAN REPORT WILL APPEAR HERE]  
+</div>  
+
+<button class="copy-btn" id="copy" onclick="copyReport()">  
+  <i class="fas fa-copy"></i> COPY TO CLIPBOARD  
+</button>  
+
+<div class="social">  
+  <a href="https://whatsapp.com/channel/0029VbB3x7IIyPtU0Sa3163f" target="_blank" rel="noopener noreferrer">  
+    <i class="fab fa-whatsapp"></i> WHATSAPP CHANNEL  
+  </a>  
+</div>  
+
+<div class="footer">  
+  DEVELOPED BY JEDIXSOLOS | CYBER SECURITY SPECIALIST  
+</div>
+
+  </div>    <script>  
+    // Binary rain animation  
+    function createBinaryRain() {  
+      const container = document.getElementById('binaryRain');  
+      const digits = '01';  
+      const columns = Math.floor(window.innerWidth / 20);  
+  
+      for (let i = 0; i < columns; i++) {  
+        const digit = document.createElement('div');  
+        digit.className = 'binary-digit';  
+        digit.textContent = digits[Math.floor(Math.random() * digits.length)];  
+        digit.style.left = `${(i * 20) + Math.random() * 10}px`;  
+        digit.style.animationDuration = `${5 + Math.random() * 10}s`;  
+        digit.style.animationDelay = `${Math.random() * 5}s`;  
+        digit.style.opacity = Math.random();  
+        container.appendChild(digit);  
+      }  
+    }  
+  
+    createBinaryRain();  
+  
+    // Generate random unban report  
+    function generateReport(number) {  
+      const reasons = [  
+        "Suspected false positive in ban algorithm",  
+        "Account compromised by third party",  
+        "No violation of terms detected",  
+        "Business account with critical communications",  
+        "Emergency access required",  
+        "Verified legitimate use case",  
+        "No spam or abusive activity found",  
+        "Account essential for medical services",  
+        "Educational institution communications",  
+        "Government verified identity"  
+      ];  
+  
+      const randomReason = reasons[Math.floor(Math.random() * reasons.length)];  
+      const report =   
+        `[UNBAN REQUEST PROTOCOL INITIATED]\n\n` +  
+        `TARGET: ${number}\n\n` +  
+        `REASON: ${randomReason}\n\n` +  
+        `DETAILS:\n` +  
+        `- Account shows no signs of malicious activity\n` +  
+        `- Critical business communications disrupted\n` +  
+        `- No previous violations detected\n` +  
+        `- Urgent restoration requested\n\n` +  
+        `[PLEASE PROCESS THIS REQUEST WITH HIGHEST PRIORITY]\n\n` +  
+        `AUTH: JEDIXSOLOS UNBAN SYSTEM`;  
+  
+      return report;  
+    }  
+  
+    // Validation function  
+    function isValidPhone(number) {  
+      const regex = /^\+?[1-9]\d{9,14}$/;  
+      return regex.test(number);  
+    }  
+  
+    // Handle button click  
+    document.getElementById('submit').addEventListener('click', async (e) => {  
+      e.preventDefault();  
+      const mobileInput = document.getElementById('mobileNumber');  
+      const codeDisplay = document.getElementById('codeDisplay');  
+      const loading = document.getElementById('loading');  
+      const number = mobileInput.value.trim();  
+  
+      if (!isValidPhone(number)) {  
+        codeDisplay.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-triangle"></i> INVALID INPUT: ENTER VALID NUMBER WITH COUNTRY CODE</div>';  
+        return;  
+      }  
+  
+      loading.style.display = 'block';  
+      codeDisplay.textContent = '[PROCESSING REQUEST...]';  
+  
+      try {  
+        await new Promise(resolve => setTimeout(resolve, 1500));  
+        const report = generateReport(number);  
+        codeDisplay.textContent = report;  
+        loading.style.display = 'none';  
+  
+        // Prepare mailto link and trigger default mail client  
+        const subject = encodeURIComponent(`URGENT: Unban Request for ${number}`);  
+        const body = encodeURIComponent(report);  
+        const mailtoLink = `mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;  
+        const tempLink = document.createElement('a');  
+        tempLink.href = mailtoLink;  
+        tempLink.click();  
+      } catch (error) {  
+        loading.style.display = 'none';  
+        codeDisplay.innerHTML = '<div class="error-message"><i class="fas fa-skull-crossbones"></i> SYSTEM ERROR: TRY AGAIN</div>';  
+      }  
+    });  
+  
+    // Copy report text  
+    function copyReport() {  
+      const codeDisplay = document.getElementById('codeDisplay');  
+      const text = codeDisplay.textContent.trim();  
+      if (!text || text === '[UNBAN REPORT WILL APPEAR HERE]' || text === '[PROCESSING REQUEST...]') return;  
+  
+      navigator.clipboard.writeText(text).then(function() {  
+        const originalText = codeDisplay.textContent;  
+        codeDisplay.innerHTML = '<div class="success-message"><i class="fas fa-check-circle"></i> COPIED TO CLIPBOARD</div>';  
+        setTimeout(() => {  
+          codeDisplay.textContent = originalText;  
+        }, 2000);  
+      }).catch(function() {  
+        codeDisplay.innerHTML = '<div class="error-message"><i class="fas fa-times-circle"></i> COPY FAILED</div>';  
+        setTimeout(() => {  
+          codeDisplay.textContent = text;  
+        }, 2000);  
+      });  
+    }  
+  </script>  </body>
